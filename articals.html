@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBlog | Web Development Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7e22ce;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --border-radius: 12px;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--darker);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--darker);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(120deg, var(--darker) 0%, var(--dark) 100%);
+            color: white;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Featured Posts */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .post-card:hover .post-image img {
+            transform: scale(1.1);
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-excerpt {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 5rem 0;
+            border-radius: 30px;
+            margin-bottom: 4rem;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill {
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 5rem 0;
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            margin-bottom: 4rem;
+        }
+
+        .newsletter h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 0.8rem 1.8rem;
+            background: var(--darker);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: black;
+        }
+
+        /* Footer Section */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-column p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 3rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+            }
+
+            .newsletter-form button {
+                border-radius: 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .post-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--darker);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 99;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: var(--darker);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode header {
+            background: var(--dark);
+        }
+
+        body.dark-mode .logo {
+            color: white;
+        }
+
+        body.dark-mode .nav-menu a {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .post-card,
+        body.dark-mode .about {
+            background: var(--dark);
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3,
+        body.dark-mode h4,
+        body.dark-mode h5,
+        body.dark-mode h6 {
+            color: white;
+        }
+
+        body.dark-mode .post-excerpt,
+        body.dark-mode .about-text p {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i>
+                Ahmed's Blog
+            </a>
+
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/articals.html">Articles</a></li>
+                <li><a href="/projects.html">Projects</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1> 🌱✨ Develop Skills — Become Who You Were Meant to Be</h1>
+                <br>
+                <p>
+                    In every person, there is a quiet voice —
+                    <br>
+                    A soft but persistent echo that says:
+                    <br>
+                    "You’re capable of more."
+
+                </p>
+                <br><br>
+                <p>
+                    More growth. More knowledge. More creativity.
+                    <br>
+                    More you.
+                </p>
+                <br><br>
+                <p>
+                    Here, we don’t just teach skills — we nurture potential. We offer you not just information, but
+                    transformation. This is your space to expand, to evolve, and to unlock the abilities that have
+                    always lived inside you — waiting for a little light, a little time, and a little belief.
+                </p>
+                <br><br>
+
+                <h1>🌿 This Isn’t Just About Learning. It’s About Becoming. </h1>
+                <br>
+                <p>
+                    You’re not here for empty tutorials or one-size-fits-all lessons.
+                    <br>
+                    You’re here because something inside you wants to build, to create, to understand —
+                    <br>
+                    To go beyond scrolling and start crafting a life with intention and purpose.
+                    <br><br>
+
+                    This is your creative garden. Your personal lab. Your private sanctuary for growth.
+                    <br>
+                    And every tool here — every course, challenge, resource, or guide — has been designed with one
+                    purpose:
+                    <br>
+                    To help you develop real skills that change your life.
+                </p>
+                <br><br>
+                <h1> 🎓 What You Can Master Here</h1>
+                <br>
+                <h2>🖥 Digital & Creative Skills </h2>
+                <br>
+                <p>
+                    Web Development, UI/UX Design, Video Editing
+                    <br>
+                    Graphic Design, Motion Graphics, 3D Art
+                    <br>
+                    App Development, Game Design, Creative Coding
+                    <br><br>
+                <h1> 💼 Professional & Career Growth </h1>
+                <br>
+                Digital Marketing, Copywriting, SEO
+                <br>
+                Branding, Personal Presence, Networking
+                <br>
+                Business Strategy, Leadership, Communication
+                <br><br>
+                <h1> 📊 Tech & Data </h1>
+                <br>
+                Python, JavaScript, SQL, Machine Learning
+                <br>
+                Data Analytics, Automation, Cloud Computing
+                <br>
+                Ethical Hacking, Cybersecurity, DevOps
+                <br><br>
+                <h1> 🎨 Passion & Purpose </h1>
+                <br>
+                Writing, Filmmaking, Photography
+                <br>
+                Mindfulness, Creative Thinking, Self-Discovery
+                <br>
+                Goal Setting, Habit Building, Emotional Intelligence
+                <br><br>
+                And the best part? You don’t have to choose just one.
+                <br>
+                This is your playground. Explore it freely.
+                <br><br>
+
+                <h1> 🌌 Learning That Feels Different</h1>
+                <br>
+                Here, your learning environment is calm, focused, and deeply personal.
+                <br>
+                ✧ Interfaces that soothe the eyes and inspire the mind
+                <br>
+                ✧ Guided progress paths — structured but flexible
+                <br>
+                ✧ Soft reminders and gentle accountability — so you never feel lost
+                <br>
+                ✧ Challenges that feel like play, not pressure
+                <br>
+                ✧ A growing community of makers, learners, and dreamers — just like you
+                <br><br>
+                No grades. No pressure. No performance.
+                <br>
+                Just presence, progress, and purpose.
+                <br><br>
+                <h1> ✨ Why Develop Skills? </h1>
+                <br>
+                Because the future belongs to the self-taught, the adaptable, the endlessly curious.
+                <br>
+                Because automation is replacing jobs, but creativity, empathy, and skill cannot be replaced.
+                <br>
+                Because knowing how to learn is the most powerful skill of all.
+                <br>
+                Because every time you develop a new skill, you're not just learning —
+                <br>
+                You're expanding your identity.
+                <br>
+                You’re saying:
+                <br>
+                “I am not stuck. I am not behind. I am becoming.”
+                <br><br>
+
+                <h1> 🌻 What Happens When You Start ? </h1>
+                <br>
+                You stop doubting and start doing
+                <br>
+                You stop consuming and start creating
+                <br>
+                You stop waiting and start building — your career, your confidence, your future
+                <br><br>
+                You begin to realize that you are not late.
+                <br>
+                You are exactly where you need to be to begin.
+                <br><br>
+                <h1> 🧠 Ready to Begin ? </h1>
+                <br><br>
+                You don’t need perfection. You don’t need credentials.
+                <br>
+                All you need is curiosity, and the willingness to press Start.
+                <br><br>
+                Let this be your sign.
+                <br>
+                Let this be the spark that starts the fire.
+                <br><br>
+                Develop your skills. Expand your world.
+                <br>
+                Because your potential is waiting.
+                <br>
+                And it’s time to meet it.
+
+                </p>
+
+                <br><br><br>
+                <br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/onaK6upv-WA?si=E4PbMa8kveRfbf4B"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+
+                <h1>Portfoilio project</h1>
+                <br>
+                <p>
+                    <br>
+                    In this powerful and moving video, we explore [main topic or event of video]. Through compelling
+                    visuals, heartfelt speech, and thoughtful storytelling, the video takes the audience on a journey of
+                    [what the viewer will experience—e.g. inspiration, reflection, learning, etc.].
+                    <br><br>
+                    You will see:
+                    <br>
+                    [Point 1: e.g. a personal story or testimony]
+                    <br>
+                    [Point 2: e.g. statistics or facts that underline the message]
+                    <br>
+                    [Point 3: e.g. call to action, moral takeaway]
+                    <br>
+                    <b>Why watch?</b>
+                    This video offers more than just information—it provides a chance to connect emotionally, to rethink
+                    priorities, or to find hope in unexpected places. Whether you’re going through a difficult time,
+                    looking for motivation, or just want something meaningful for your day, this video is for you.
+                    <br><br>
+                    Remember to like, comment, and share if this resonated with you.
+                    Subscribe for more content like this and turn on notifications to never miss an update <a
+                        href="https://w.wiki/FL9V">Read more</a>
+
+
+                </p>
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/9tbaiFIm0HU?si=X-jl9JhcGT0q9tEr"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>AI Course for beginers / learners </h1>
+                <br>
+                <p>✨ Step into a moment that feels like magic... ✨
+                    <br>
+
+                    This isn’t just a video — it’s a carefully crafted visual poem, a cinematic experience woven with
+                    emotion, meaning, and depth. From the very first frame, you’re invited into a space where time slows
+                    down, where every detail matters, and where feeling takes center stage.
+                    <br><br>
+                    🌿 Soft colors. <br>
+                    🌙 Gentle transitions. <br>
+                    💭 Words that echo long after the sound fades. <br>
+                    <br><br>
+                    Whether you're here for reflection, inspiration, or simply to breathe a little deeper — this video
+                    holds space for you. It’s made for quiet minds and wild hearts. For those who feel deeply and see
+                    beauty in the small things. For dreamers, thinkers, and those in-between.
+                    <br>
+                    What you’ll find here:
+                    <br><br>
+                    A story told not just in words, but in atmosphere
+                    <br>
+                    A calm, cinematic mood that wraps around you like a soft blanket
+                    <br>
+                    Subtle lessons and moments of clarity hidden in plain sight
+                    <br>
+
+                    A gentle reminder that you are not alone in what you feel
+                    <br>
+                    📌 Stay till the end — the closing is where everything ties together in the most beautiful way.
+                    <br>
+                    So press play. Sink in. Let go of the noise for just a few minutes.
+                    <br>
+                    And if it touches you — even a little — let someone else feel it too. <a
+                        href="https://w.wiki/3hnL">Read more</a>
+                    <br>
+
+                </p>
+
+
+
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/tVzUXW6siu0?si=hXg1Nh758dviO0pX"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1> Web development </h1>
+                <br>
+                <p> 🌌 Step into the glow beyond the everyday…
+                    <br>
+                    In a world that moves fast — heartbeats, deadlines, noise — this video invites you to slow down. To
+                    breathe. To feel deeply. To wander through moments that whisper truth and beauty. It’s a tapestry of
+                    light and stillness, made for the dreamer in you.
+                    <br>
+                    ✨ What you’ll discover:
+                    <br>
+                    Subtle colors that linger in your chest long after the screen fades
+                    <br>
+                    Gentle transitions, where time stretches and every second is sacred
+                    <br>
+                    A rhythm that balances calm and pulse, quiet and wonder
+                    <br>
+                    Touches of stillness that create space for your own thoughts to breathe
+                    <br>
+                    💫 More than visuals — an emotional journey:
+                    <br>
+                    It’s about the pause between breaths. The weight of longing. The soft unfolding of something inside
+                    you you didn’t know you’d been waiting to meet. If you’ve ever felt beauty in solitude, if you’ve
+                    ever longed for a moment that feels like home — this is for you.
+                    <br>
+                    🌿 Pause. Watch. Let yourself be carried:
+                    <br>
+                    Slow down your scrolling. Let the light in. Let this video be a refuge — a place to land, even if
+                    just for a few minutes.
+                    <br>
+                    If it moves you, share it. If it lifts you, let it echo. And if it makes you see the world just a
+                    little more clearly — that is everything. <a href="https://w.wiki/4vBR">Read more</a>
+                    <br>
+                </p>
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/qQdcYdFM17k?si=fQjvoKhUFC1EI06Z"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>Video Editing</h1>
+                <br>
+                <p> 🎬✨ Welcome to the Art of Visual Storytelling ✨🎬
+                    <br>
+                    This isn’t just a video editing course — it’s a journey into the soul of cinematic creation.
+                    <br>
+                    <br>
+                    Step beyond the timeline and into a world where every frame has purpose, every cut holds emotion,
+                    and every transition breathes life into stories waiting to be told.
+                    <br>
+                    Whether you're just opening your first editing software or already shaping visuals with your own
+                    style, this course is designed to awaken your inner storyteller. We don’t just teach tools — we
+                    teach the feeling behind every frame.
+                    <br>
+                    🌙 What You’ll Learn:
+                    <br>
+                    The fundamentals of editing: rhythm, pacing, and storytelling flow
+                    <br>
+                    How to craft emotion using music, color grading, and visual language
+                    <br>
+                    The secrets behind cinematic cuts, seamless transitions, and dreamy effects
+                    <br>
+                    Hands-on tutorials using professional tools like Adobe Premiere Pro, Final Cut Pro, or DaVinci
+                    Resolve
+                    <br>
+                    Real project breakdowns, aesthetic reel creation, and mood-driven editing techniques
+                    <br><br>
+                    🌸 Why This Course is Different:
+                    We believe video editing isn’t just a skill — it’s an art form. Here, you’ll learn how to feel the
+                    edit before you make the cut. You'll discover how mood, sound, silence, and timing shape experiences
+                    that stay with people long after the screen fades to black.
+                    <br><br>
+                    🎧 Paired with soft lo-fi beats, curated visuals, and an environment that feels more like a creative
+                    sanctuary than a classroom, this course was made for dreamers — visual poets, content creators,
+                    aspiring filmmakers, and anyone who wants to bring ideas to life beautifully.
+                    <br><br>
+                    🌿 Create. Feel. Edit with purpose.
+                    Press play. Start crafting stories the world will never forget. <a href="https://w.wiki/ANd2"> Read
+                        more</a>
+
+
+                </p>
+
+                <br><br>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/XuUbLHIRyuM?si=57OGJFbMUrVJs57V"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>Didital markiting</h1>
+                <br>
+                <p>🌐✨ Welcome to the Art & Intuition of Digital Marketing ✨🌐
+                    <br>
+                    This isn’t just about algorithms and analytics — it’s about connection, storytelling, and creating
+                    something that matters.
+
+                    <br>
+                    In a world flooded with noise, digital marketing becomes your voice. It’s the way you whisper your
+                    purpose to the right people — not by shouting louder, but by speaking with clarity, creativity, and
+                    authenticity.
+                    <br>
+                    This video is your invitation into that space — where strategy meets soul, and where data dances
+                    with design.
+                    <br><br>
+                    💡 What You’ll Discover Inside:
+                    <br>
+                    The psychology behind what truly captivates online audiences
+                    <br>
+                    How to craft content that doesn’t just sell, but speaks
+                    <br>
+                    Elegant strategies for building a brand that feels like you
+                    <br>
+                    Tools for navigating social platforms, ads, SEO, email flows — with intention
+                    <br>
+                    A holistic approach to growth, built on storytelling, trust, and human connection
+                    <br><br>
+                    🌸 This isn’t just marketing. This is modern magic.
+                    <br>
+                    You’ll learn how to read between the numbers and understand what they’re truly saying. How to build
+                    not just a following, but a community. How to market with meaning — whether you’re building a brand,
+                    a business, or something entirely your own.
+                    <br><br>
+                    ✨ For the creatives. The builders. The dreamers. The doers.
+                    <br>
+                    This is your permission to show up online with confidence, clarity, and calm energy. To create
+                    content that not only performs but feels good to make. To design your own rhythm, your own strategy,
+                    your own presence.
+                    <br><br>
+                    🌿 Come for the marketing. Stay for the mindset shift.
+                    <br>
+                    Let’s build something beautiful — and make the internet a little more human, one meaningful message
+                    at a time. <a href="https://w.wiki/3Qsf">Read more</a>
+                </p>
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/UrsmFxEIp5k?si=N5PXh_nSiccqTcN7"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+
+                <h1>Python Course</h1>
+
+
+
+
+
+
+                <p>🐍 Master Python Programming – From Beginner to Pro
+                    <br>
+                    Unlock the power of Python, one of the most versatile, beginner-friendly, and in-demand programming
+                    languages in the world. Whether you're starting from scratch or looking to deepen your existing
+                    skills, this comprehensive course is designed to take you from zero to confident developer — with a
+                    clear, structured path and real-world projects that make your learning journey engaging and
+                    practical.
+                    <br><br>
+                    💡 What You’ll Learn:
+                    <br>
+                    ✅ Python Basics
+                    <br>
+                    Syntax, variables, data types
+                    <br>
+                    Input/output operations
+                    <br>
+                    Control flow (if statements, loops)
+                    <br>
+                    ✅ Data Structures
+                    <br>
+                    Lists, tuples, dictionaries, and sets
+                    <br>
+                    Built-in functions and list comprehensions
+                    <br>
+                    Working with strings and files
+                    <br>
+                    ✅ Functions & Modules
+                    <br>
+                    Defining and calling functions
+                    <br>
+                    Scope, arguments, and return values
+                    <br>
+                    Creating reusable modules
+                    <br>
+                    ✅ Object-Oriented Programming (OOP)
+                    <br>
+                    Classes, objects, inheritance, and polymorphism
+                    <br>
+                    Writing clean, modular, and scalable code
+                    <br>
+                    ✅ Error Handling & Debugging
+                    <br>
+                    Try/except blocks
+                    <br>
+                    Handling exceptions like a pro
+                    <br>
+                    Debugging techniques and tools
+                    <br>
+                    ✅ Working with Libraries & APIs
+                    <br>
+                    Introduction to libraries like NumPy, Pandas, and Requests
+                    <br>
+                    Making API calls and parsing JSON
+                    <br>
+                    ✅ Project-Based Learning
+                    <br>
+                    Build real-world Python applications
+                    <br>
+                    Solve hands-on challenges that reinforce each concept
+                    <br>
+                    Create a final portfolio-ready project
+                    <br><br>
+                    📌 Who This Course Is For:
+                    <br>
+                    Beginners with no prior coding experience
+                    <br>
+                    Students & professionals looking to upskill
+                    <br>
+                    Data enthusiasts preparing for data science or analytics careers
+                    <br>
+                    Aspiring developers seeking a strong foundation in Python
+                    <br><br>
+                    👨‍🏫 Why Choose This Course?
+                    <br>
+                    Taught by experienced instructors with real-world coding experience
+                    <br>
+                    Crystal-clear explanations and visual examples
+                    <br>
+                    Dozens of coding exercises, quizzes, and mini-projects
+                    <br>
+                    Lifetime access, downloadable resources, and certificates
+                    <br>
+                    Updated regularly to match the latest Python practices and trends
+                    <br><br>
+                    🧠 Bonus Topics (Advanced Concepts):
+                    <br>
+                    Working with external files (CSV, JSON, Excel)
+                    <br>
+                    Introduction to virtual environments and package management (pip)
+                    <br>
+                    Basics of web scraping, data visualization, and automation with Python
+                    <br><br>
+                    🎓 By the end of this course, you will:
+                    <br>
+                    Write clean, efficient Python code with confidence
+                    <br>
+                    Understand the logic behind programming, not just memorize syntax
+                    <br>
+                    Be ready to build applications, automate tasks, or dive into data science
+                    <br>
+                    Have an impressive portfolio to showcase your skills
+                    <br>
+                    🔥 Start learning today and take the first step toward becoming a Python developer.
+                    <br>
+                    No matter where you’re starting, this course is your guide to mastering Python — one line of code at
+                    a time.
+
+
+
+
+
+                </p>
+
+
+
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/S-kQqCPUc3Y?si=CMIH4x9dHcI9OFRF"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>Freelancing</h1>
+                <br><br>
+                <p>💼 Master the Art of Freelancing – Build a Career on Your Own Terms
+                    <br><br>
+                    Welcome to the ultimate freelancing course — your step-by-step guide to building a successful,
+                    sustainable, and scalable freelance career in today’s digital economy. Whether you're looking to
+                    leave your 9-to-5, earn a side income, or grow a full-time independent business, this course is
+                    designed to equip you with the skills, strategies, and confidence to thrive in the world of
+                    freelancing.
+                    <br><br>
+                    📚 What You’ll Learn:
+                    <br>
+                    ✅ Freelancing Fundamentals
+                    <br>
+                    What freelancing really is — myths vs. reality
+                    <br>
+                    How to choose your niche and services
+                    <br>
+                    Understanding the freelancing mindset
+                    <br>
+                    ✅ Setting Up for Success
+                    <br>
+                    Creating a compelling portfolio (even with no experience)
+                    <br>
+                    Building your personal brand and online presence
+                    <br>
+                    Choosing the right freelancing platforms (Upwork, Fiverr, Freelancer, etc.)
+                    <br>
+                    ✅ Client Acquisition Strategies
+                    <br>
+                    How to write winning proposals that get noticed
+                    <br>
+                    Effective communication and client management
+                    <br>
+                    Building long-term relationships and recurring clients
+                    <br>
+                    ✅ Pricing, Contracts & Payments
+                    <br>
+                    How to price your services competitively and sustainably
+                    <br>
+                    Writing professional contracts and setting boundaries
+                    <br>
+                    Invoicing, handling payments, and managing taxes
+                    <br>
+                    ✅ Time Management & Productivity
+                    <br>
+                    Balancing multiple clients and deadlines
+                    <br>
+                    Avoiding burnout and managing work-life balance
+                    <br>
+                    Tools to stay organized and efficient
+                    <br>
+                    ✅ Scaling Your Freelance Business
+                    <br>
+                    Transitioning from freelancer to agency (if desired)
+                    <br>
+                    Building a team, outsourcing, and automating your work
+                    <br>
+                    Expanding into passive income streams
+                    <br><br>
+                    👥 Who This Course Is For:
+                    <br>
+                    Beginners who want to start freelancing but don’t know where to begin
+                    <br>
+                    Creatives, developers, writers, marketers, and consultants looking to monetize their skills
+                    <br>
+                    Freelancers struggling to find consistent work or raise their rates
+                    <br>
+                    Anyone ready to take control of their career, time, and income
+                    <br><br>
+                    🧠 Why Take This Course?
+                    <br>
+                    Proven strategies from experienced freelancers who’ve worked with global clients
+                    <br>
+                    Real-world examples, templates, and scripts you can use immediately
+                    <br>
+                    Lifetime access, downloadable resources, and community support
+                    <br>
+                    A focus on both skills and mindset for long-term success
+                    <br>
+                    🚀 By the end of this course, you’ll be able to:
+                    <br>
+                    Launch and grow your freelance career with confidence
+                    <br>
+                    Win high-quality clients and build a strong reputation
+                    <br>
+                    Set your own hours, work from anywhere, and earn on your own terms
+                    <br>
+                    Turn your passion into a profitable, independent business
+                    <br><br>
+                    🖥️ You don’t need a degree. You don’t need years of experience.
+                    <br>
+                    You just need the right guidance — and the willingness to start.
+                    <br><br>
+                    Start your freelancing journey today. Your future is waiting. <a href="https://w.wiki/3rwU">Read
+                        more</a>
+
+                </p>
+
+
+                <br><br>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/JZ_zClQ6JCw?si=BWvH86IXFrZjOuB6"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>Institute Website</h1>
+                <br><br>
+                <p>
+                    🌿 Welcome to a Place Where Passion Meets Purpose
+                    <br>
+                    At our institute, we don’t just teach — we inspire, we create, we transform.
+                    <br>
+                    This is more than a building, more than a curriculum. It’s a space where curiosity is nurtured,
+                    talents are awakened, and futures are shaped — one meaningful moment at a time.
+                    <br>
+                    We believe that education should feel like a spark — not a task. That learning should be both
+                    structured and soulful, rooted in skill yet alive with creativity. Every class, every project, every
+                    mentor session is designed to not just prepare you for a career — but to help you discover your
+                    voice, your vision, your power.
+                    <br><br>
+                    ✨ What Makes Us Different
+                    <br>
+                    Aesthetic, immersive learning environments — designed to calm the mind and awaken the imagination
+                    <br>
+                    Mentorship over memorization — learn from real-world experts who teach from experience, not just
+                    textbooks
+                    <br>
+                    Community-driven culture — a place where like-minded creators, thinkers, and doers support one
+                    another
+                    <br>
+                    Modern, industry-relevant skills — from tech to design, marketing to media, entrepreneurship to
+                    self-growth
+                    <br>
+                    Hands-on projects & portfolio building — because we don’t believe in theory without application
+                    <br><br>
+                    🌸 We See Education as an Experience
+                    <br>
+                    Step into classrooms that feel like creative studios. Walk through hallways filled with inspiration.
+                    Engage in workshops that don’t just teach — they move you. From the first moment you arrive, you’ll
+                    know this is not just a place to learn — it’s a place to become.
+                    <br>
+                    Here, late-night ideas are encouraged. Questions are welcomed. Your background doesn’t define you —
+                    your passion does.
+                    <br>
+                    💬 For the Dreamers, the Builders, the Believers
+                    <br>
+                    Whether you're a student starting fresh, a professional seeking growth, or a creative soul chasing
+                    clarity — there’s a place for you here.
+                    <br><br>
+                    Come as you are.
+                    <br>
+                    Leave as who you’re meant to be.
+                    <br><br>
+                    🌍 Join a Movement, Not Just an Institute
+                    <br>
+                    We're not just building resumes — we’re building thinkers, leaders, artists, and innovators. With
+                    every program we offer, every conversation we host, and every soul we support — we’re shaping a
+                    future that values depth, beauty, and meaning just as much as skill and success.
+                    <br><br>
+                    Because here, learning is personal. Progress is poetic.
+                    <br>
+                    And the future? It’s entirely yours to create. <a href="https://w.wiki/FLB3">Read more</a>
+
+
+
+
+                </p>
+
+
+
+
+                <br><br>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/dMn2QFTyXUQ?si=0BsXxC_08m_UX_x3"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+                <br>
+                <h1> Data Anylatics </h1>
+                <br><br>
+
+                <p>✨ Uncover the Beauty in Numbers — Welcome to the World of Data Analytics
+                    <br><br>
+                    In a world overflowing with information, there lies a quiet kind of magic — the ability to see
+                    patterns in chaos, to turn raw data into clear direction, and to uncover the hidden stories behind
+                    every number.
+                    <br><br>
+                    Data Analytics isn’t just about spreadsheets and statistics — it’s about vision.
+                    <br>
+                    It’s about understanding the pulse of a business, the behavior of a market, the heartbeat of a
+                    decision. It's where logic meets intuition, where numbers start to speak, and where insight becomes
+                    impact.
+                    <br><br>
+                    This course is your entryway into that world — a blend of precision, curiosity, and creativity,
+                    designed for those who believe there’s something powerful waiting to be discovered beneath the
+                    surface.
+                    <br><br>
+                    🌿 What You’ll Learn
+                    <br>
+                    ✅ Foundations of Data Analytics
+                    <br>
+                    Understanding data types, data sources, and workflows
+                    <br>
+                    Data cleaning, structuring, and preprocessing for accuracy and clarity
+                    <br>
+                    ✅ Tools of the Trade
+                    <br>
+                    Mastering Excel, SQL, and Python for real-world analysis
+                    <br>
+                    Visualization with Tableau, Power BI, and Matplotlib — turning data into art
+                    <br>
+                    Working with databases and cloud platforms (Google BigQuery, AWS)
+                    <br>
+                    ✅ Analytical Thinking & Storytelling
+                    <br>
+                    Identifying trends, correlations, and outliers
+                    <br>
+                    Building dashboards that don’t just inform, but inspire action
+                    <br>
+                    Presenting data-driven stories with clarity, emotion, and impact
+                    <br>
+                    ✅ Real-World Projects
+                    <br>
+                    Business intelligence case studies
+                    <br>
+                    Market analysis, customer insights, and performance tracking
+                    <br>
+                    Create a portfolio that speaks louder than a resume
+                    <br><br>
+                    🌸 Who This Is For
+                    <br>
+                    Creators who love patterns
+                    <br>
+                    Thinkers who ask “why” before they say “yes”
+                    <br>
+                    Professionals seeking clarity in chaos
+                    <br>
+                    Students, marketers, engineers, analysts — and everyone in between
+                    <br>
+                    You don’t need to be a math genius. You just need curiosity, focus, and the desire to make sense of
+                    the world in a smarter way.
+                    <br><br>
+                    💡 Why Data Analytics? Why Now?
+                    <br>
+                    Because data is the language of the future, and those who speak it fluently will shape what comes
+                    next — in business, healthcare, finance, tech, education, and beyond.
+                    <br><br>
+                    Because decisions without data are guesses.
+                    <br>
+                    And guesses are no longer good enough.
+                    <br><br>
+
+                    🧠 What You'll Walk Away With:
+                    <br>
+                    The confidence to analyze and interpret complex datasets
+                    <br>
+                    The ability to make data-backed decisions that matter
+                    <br>
+                    A personal portfolio filled with practical projects and case studies
+                    <br>
+                    A mindset that balances precision with purpose
+                    <br><br>
+                    🌌 This is More Than a Skill — It’s a Superpower
+                    <br>
+                    In a world where information is endless, the real magic lies in making meaning.
+                    <br>
+                    This course is your guide — not just to learning the tools, but to thinking like an analyst, a
+                    strategist, a storyteller.
+                    <br><br>
+                    So come with questions. Leave with clarity.
+                    <br>
+                    And discover that within every data point is a possibility — waiting for you to see it. <a
+                        href="https://w.wiki/3rGY">Read more</a>
+                    <br>
+                </p>
+
+
+                <br><br>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/n42FhXpajPM?si=ggi9gYmJLI0ISP7I"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+                <br>
+                <h1>Signup / Login pages</h1>
+
+                <br><br>
+                <p>🔐✨ A Seamless Journey Into Your Digital Space — 5-Page Auth System with Verification
+                    <br>
+                    In the digital world, first impressions begin with the login screen. It’s where trust is built,
+                    where users feel welcomed, secure, and seen. Our beautifully designed and intuitively built 5-page
+                    Sign Up / Login system ensures that the user’s first interaction is not only functional — but
+                    delightful.
+                    <br>
+                    Every field, every animation, every click is designed with intention — to create a flow that feels
+                    effortless, modern, and secure.
+                    <br><br>
+                    🌿 Pages Included in the System:
+                    <br>
+                    1. 🏠 Landing Page / Welcome Screen
+                    <br><br>
+                    The first touchpoint — minimalist, calming, and inviting.
+                    <br>
+                    A beautiful entry screen that introduces your brand identity while giving users clear direction: log
+                    in or sign up. Soft animations and a clean UI make this a space users want to enter.
+                    <br><br>
+                    2. ✨ Sign Up Page
+                    <br>
+                    This isn’t just a form — it’s an experience.
+                    <br>
+                    Modern input fields with real-time validation, subtle motion effects, and clear feedback ensure
+                    users feel guided, not overwhelmed. Email and password confirmations are smooth and mobile-friendly.
+                    Visual cues gently nudge the user forward.
+                    <br><br>
+                    3. 🔐 Login Page
+                    <br>
+                    Designed for ease, speed, and peace of mind.
+                    <br>
+                    A beautifully responsive layout, with password visibility toggle, "Remember Me" options, and secure
+                    handling of user credentials. It feels light, fast, and secure — the way logging in should feel.
+                    <br><br>
+                    4. 📩 Email Verification Page
+                    <br>
+                    Security meets style.
+                    <br>
+                    After sign-up, users are prompted to verify their email through a clean, focused screen with subtle
+                    visuals and a soft reminder of your brand’s tone. Real-time feedback on email verification, with a
+                    gentle "resend link" option built-in.
+                    <br><br>
+                    5. 🔄 Forgot Password / Reset Page
+                    <br>
+                    Elegant, yet secure recovery.
+                    <br>
+                    For those moments when memory fades — users are offered a frictionless way to reset their password
+                    through a guided two-step process. Soft design elements, email confirmation, and password
+                    regeneration — all in a secure environment that feels safe and kind.
+                    <br><br>
+                    ✨ Aesthetic Features:
+                    <br>
+                    ✦ Clean, modern UI design with soft color palettes and smooth transitions
+                    <br>
+                    ✦ Fully responsive layout — mobile-first and desktop-ready
+                    <br>
+                    ✦ Subtle animations for form validation and button interaction
+                    <br>
+                    ✦ Dark/light mode compatibility for user comfort
+                    <br>
+                    ✦ Micro-interactions that create a sense of presence and fluidity
+                    <br>
+                    ✦ Typography that’s both readable and refined
+                    <br><br>
+
+
+                    🌸 Why It Matters
+                    <br>
+                    Because in today’s digital world, a login page is more than a gateway —
+
+                    It’s the beginning of a relationship between your platform and your people.
+                    <br>
+                    This system was created not just to function flawlessly, but to feel human — calming in design,
+                    empowering in flow, and secure in every interaction.
+                    <br><br>
+                    🧩 Perfect For:
+                    <br>
+                    Web & mobile applications
+                    <br>
+                    SaaS platforms
+                    <br>
+                    Educational portals
+                    <br>
+                    E-commerce websites
+                    <br>
+                    Any brand that values aesthetic + secure user experiences . <a href="https://w.wiki/7cvE">Read
+                        more</a>
+                    <br>
+                </p>
+                <br><br>
+
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/rOhn4d0GzD8?si=Vzrh930tNp7mW9nQ"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                <br>
+                <h1>Graphic Design</h1>
+
+                <br><br>
+                <p>
+                    🎨✨ Graphic Design: Where Vision Becomes Visual
+                    <br><br>
+                    Welcome to a space where ideas are born in color, stories are told through shape, and silence is
+                    filled with meaning.
+                    <br>
+                    This is more than a graphic design course — it’s an invitation to see the world differently. To turn
+                    inspiration into art, and creativity into a skillset that speaks louder than words. Whether you're
+                    just beginning or already on your journey, this course is a space for you to explore, experiment,
+                    and express.
+                    <br>
+                    Here, design is not just taught — it’s felt.
+                    <br>
+                    🌿 What You’ll Learn:
+                    <br>
+                    🖌 Foundations of Design
+                    <br>
+                    Principles of balance, contrast, hierarchy & rhythm
+                    <br>
+                    Typography that breathes personality
+                    <br>
+                    Color theory that evokes emotion and intention
+                    <br>
+                    🖥 Mastering the Tools
+                    <br>
+                    Hands-on learning with Adobe Photoshop, Illustrator, and InDesign
+                    <br>
+                    Canva, Figma & modern design software for real-world work
+                    <br>
+                    Creating mockups, templates, and print-ready files
+                    <br>
+                    🌈 Visual Storytelling
+                    <br>
+                    Designing with purpose, not just aesthetics
+                    <br>
+                    Crafting logos, branding systems, and cohesive identities
+                    <br>
+                    Bringing clarity to complexity through visual language
+                    <br>
+                    📦 Real-World Projects
+                    <br>
+                    Create posters, social media designs, product packaging & more
+                    <br>
+                    Portfolio-ready pieces that reflect your unique style
+                    <br>
+                    Feedback loops that help you grow, refine, and elevate your work
+                    <br>
+                    🌸 This Course Is For You If:
+                    <br>
+                    You feel things deeply and want to express them visually
+                    <br>
+                    You’ve always loved color, layout, or type — but didn’t know where to start
+
+                    <br>
+                    You’re a content creator, entrepreneur, or marketer who wants to level up visually
+                    <br>
+                    You’re ready to build a freelance design career or land creative jobs that feel like you
+                    <br>
+                    You believe that design is not just about what looks good — but what feels right
+
+                    <br>
+                    💫 Why This Course Feels Different
+                    <br><br>
+                    Because this isn't about rushing to the end.
+                    <br>
+                    This is about falling in love with the process — the stillness of creating, the rhythm of arranging,
+                    the magic of watching your work come alive.
+                    <br>
+                    🌙 Minimal, calming UI for a focused learning space
+                    <br>
+                    ✦ Gentle guidance from real designers with real-world experience
+                    <br>
+                    💬 Supportive community and peer feedback to grow your confidence
+                    <br>
+                    🧠 Mindset prompts to help you overcome perfectionism and find your style
+                    <br>
+                    📁 Bonus templates, fonts, textures & design kits to play with as you learn
+                    <br>
+                    🧠 What You’ll Walk Away With:
+                    <br>
+                    Confidence in your creative ability
+                    <br>
+                    Mastery of professional design tools and principles
+                    <br>
+                    A portfolio that reflects not just your skills — but your soul
+                    <br>
+                    The ability to bring any idea to life, beautifully and intentionally
+                    <br>
+                    A deeper understanding of how design moves people and shapes the world
+                    <br>
+                    🕊️ Let Your Creativity Speak Louder Than Words
+                    <br>
+                    Graphic design is the language of the future —
+                    <br>
+                    A universal way to connect, persuade, express, and imagine.
+                    <br>
+                    You don’t need to be a “natural artist.”
+                    <br>
+                    You don’t need fancy tools or years of experience.
+                    <br>
+                    You just need that spark — the one already glowing quietly inside you.
+                    <br><br>
+                    This is your time.
+                    <br>
+                    To explore. To express. To design your voice into existence.
+                    <br>
+                    Join us — and start creating the world you want to see. <a href="https://w.wiki/3qcs">Read more</a>
+                </p>
+
+                <br><br>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/cKEf8H9cQGM?si=_DA93oKkLs5YUfHm"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <br>
+                <h1>Ethical Hacking</h1>
+                <br><br>
+                <p>🛡️✨ Ethical Hacking: Learn to Break, So You Can Protect
+                    <br>
+                    In a world built on digital foundations, security is no longer optional — it’s essential. And behind
+                    every secure system is someone who understands how to break it — not to harm, but to protect.
+                    <br>
+                    Welcome to the world of Ethical Hacking — where curiosity meets integrity, and where your skills can
+                    make the digital world a safer, smarter place.
+                    <br>
+                    This course isn’t just about hacking — it’s about thinking like a hacker with the mindset of a
+                    protector. It's about uncovering vulnerabilities before the bad guys do. It’s about learning the
+                    rules so you can rewrite them — ethically.
+                    <br>
+                    ⚔️ What You’ll Learn:
+                    <br><br>
+                    💻 Foundations of Ethical Hacking
+                    <br>
+                    What is ethical hacking? Roles, responsibilities, and legal boundaries
+                    <br>
+                    Understanding different types of hackers (white hat, black hat, grey hat)
+                    <br>
+                    The hacker mindset: curiosity, precision, and problem-solving
+                    <br>
+                    🕵️‍♂️ Reconnaissance & Footprinting
+                    <br>
+                    Gathering intel using public data (OSINT)
+                    <br>
+                    Passive and active scanning
+                    <br>
+                    Mapping network surfaces and identifying points of entry
+                    <br><br>
+                    🔍 Scanning & Enumeration
+                    <br>
+                    Network scanning with Nmap
+                    <br>
+                    Port scanning and vulnerability assessment
+                    <br>
+                    Identifying open services and weak spots
+                    <br>
+                    🎯 System Hacking Techniques
+                    <br>
+                    Password cracking, privilege escalation, and keylogging
+                    <br>
+                    Remote access tools, Trojans, and backdoors (ethical use and simulations)
+                    <br>
+                    Real-world exploitation techniques in a controlled environment
+                    <br>
+                    🔐 Web Application Hacking
+                    <br>
+                    SQL injection, XSS, CSRF, and authentication flaws
+                    <br>
+                    Bug bounty methodologies and responsible disclosure
+                    <br>
+                    Exploiting logic flaws and securing web apps
+                    <br>
+                    🧠 Post-Exploitation & Reporting
+                    <br>
+                    Creating penetration test reports that organizations can act on
+                    <br>
+                    Providing mitigation advice and hardening systems
+                    <br>
+                    Practicing in virtual labs that mimic real-world scenarios
+                    <br><br>
+                    🌿 Why This Course is Different
+                    <br>
+                    This isn’t about turning you into a criminal. It’s about empowering you to think smarter, act
+                    ethically, and use your skills for good. Our course gives you hands-on, lab-based training with
+                    real-world simulations, industry tools, and ethical frameworks.
+                    <br>
+                    🎓 Beginner-friendly with expert-level outcomes
+                    <br>
+                    🧰 Tools like Metasploit, Wireshark, Burp Suite, Nmap, Kali Linux & more
+                    <br>
+                    👨‍🏫 Learn from cybersecurity professionals, not just instructors
+                    <br>
+                    🛠️ Practice in safe, legal, isolated environments — built for ethical learning
+                    <br>
+                    📝 Certification prep included (CEH, OSCP foundations)
+                    <br>
+                    👤 Who This Is For
+                    <br>
+                    Aspiring ethical hackers & cybersecurity professionals
+                    <br>
+                    Developers & IT professionals wanting to secure their own systems
+                    <br>
+                    Students in tech fields looking to specialize in offensive security
+                    <br>
+                    Curious minds who love to take things apart to understand them
+                    <br><br>
+                    🌌 Because The World Needs Good Hackers
+                    <br>
+                    You are the future defense line.
+                    <br>
+                    Not with weapons, but with knowledge. With skill. With intention.
+                    <br><br>
+                    Every system you secure protects data, privacy, and lives.
+                    <br>
+                    Every vulnerability you find is one less door left open.
+                    <br>
+                    Every step you take into this world strengthens the internet for all of us.
+                    <br>
+                    🚀 What You’ll Walk Away With
+                    <br>
+                    A solid foundation in ethical hacking and cybersecurity principles
+                    <br>
+                    Real hacking skills that are legally and professionally applied
+                    <br>
+                    Hands-on experience with the same tools used by industry experts
+                    <br>
+                    A portfolio of labs and reports to showcase your capabilities
+                    <br>
+                    Confidence to pursue certifications and careers in cybersecurity
+                    <br>
+                    🔐 Hack with Purpose. Protect with Passion.
+                    <br>
+                    The difference between a hacker and a hero is ethics.
+                    <br><br>
+                    This course is your launchpad into one of the most in-demand fields in tech.
+                    <br>
+                    And your path to becoming a digital guardian begins here.
+                    <br>
+                    Enter the world of ethical hacking. And make the internet safer — one vulnerability at a time . <a
+                        href="https://w.wiki/FLC6">Read more</a>
+                </p>
+
+                <br><br>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/BLRFduFGrfI?si=jYlVkjPUBNMcs_z2"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+                <br>
+                <h1>Cyber security </h1>
+
+
+                <br><br>
+                <h1>🔒 Cybersecurity: Defend the Digital World</h1>
+
+                <p>
+                    In an era where every click, every transaction, and every identity exists in digital form,<br>
+                    the most valuable currency is trust — and the greatest threat is vulnerability.
+                </p>
+
+                <p>
+                    Welcome to the world of <strong>Cybersecurity</strong> — where technology meets protection, and<br>
+                    your skills become the invisible armor that shields systems, data, and people from harm.
+                </p>
+
+                <p>
+                    This course is not just about firewalls and encryption.<br>
+                    It’s about becoming the digital guardian the world needs — a defender of privacy, a solver of
+                    threats, and a creator of safe digital environments.
+                </p>
+
+                <h2>🧠 What You’ll Learn</h2>
+
+                <p>
+                    <b>🔐 Cybersecurity Fundamentals</b><br>
+                    - Understanding cyber threats, attacks, and defense strategies<br>
+                    - Risk management, threat modeling, and security architecture<br>
+                    - The CIA Triad: Confidentiality, Integrity, and Availability
+                </p>
+
+                <p>
+                    <b>💻 Network & System Security</b><br>
+                    - Protecting networks against intrusion, malware, and sniffing<br>
+                    - Firewalls, IDS/IPS, VPNs, and endpoint security<br>
+                    - Securing operating systems (Windows/Linux) and servers
+                </p>
+
+                <p>
+                    <b>📊 Security Tools & Techniques</b><br>
+                    - Wireshark, Nmap, Nessus, and Metasploit<br>
+                    - Real-time threat monitoring and packet analysis<br>
+                    - Vulnerability assessment and penetration testing basics
+                </p>
+
+                <p>
+                    <b>🕵️‍♂️ Cybercrime & Ethical Hacking</b><br>
+                    - Types of attacks: phishing, DDoS, ransomware, brute force<br>
+                    - Introduction to ethical hacking and penetration testing<br>
+                    - Understanding the hacker mindset — and how to counter it
+                </p>
+
+                <p>
+                    <b>🛡️ Governance, Compliance & Ethics</b><br>
+                    - Security policies, frameworks, and legal standards<br>
+                    - GDPR, ISO/IEC 27001, and cybersecurity laws<br>
+                    - Ethical responsibilities of a cybersecurity professional
+                </p>
+
+                <h2>🌐 Who This Course Is For</h2>
+
+                <p>
+                    - Aspiring cybersecurity professionals and ethical hackers<br>
+                    - IT administrators and network engineers<br>
+                    - Students pursuing a career in tech and security<br>
+                    - Anyone curious about digital defense and ethical tech practices
+                </p>
+
+                <h2>✨ Why Choose Cybersecurity?</h2>
+
+                <p>
+                    Because every organization — from startups to governments — depends on digital protection.<br>
+                    Because every minute, new threats are born, and every day, new defenders are needed.<br>
+                    Because cybersecurity is not just a job — it’s a mission.
+                </p>
+
+                <p>
+                    You don’t just protect data. You protect lives, reputations, and the very foundation of modern
+                    life.<br>
+                    You become the silent force that keeps chaos in check.
+                </p>
+
+                <h2>📈 What You’ll Gain</h2>
+
+                <p>
+                    - Strong understanding of cybersecurity principles and tools<br>
+                    - Practical experience through labs and threat simulations<br>
+                    - A portfolio that demonstrates your ability to secure real-world systems<br>
+                    - Preparation for industry certifications (CompTIA Security+, CEH, CISSP)<br>
+                    - A mindset of responsibility, vigilance, and ethical action
+                </p>
+
+                <h2>🚀 Start Building a Safer Digital World</h2>
+
+                <p>
+                    Whether you want to work in cybersecurity operations, ethical hacking, cloud security, or digital
+                    forensics —<br>
+                    this course is your gateway into one of the most in-demand and impactful fields in technology.
+                </p>
+
+                <p>
+                    <strong>Become more than just a user of technology.<br>
+                        Become a protector of it. <a href="https://w.wiki/FLC7">Read more</a></strong>
+                </p>
+
+
+            </div>
+        </div>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- <h1>Web Development Insights & Tutorials</h1>
+
+
+                <p>Join me as I explore the latest web technologies, share coding tips, and document my journey as a full-stack developer.</p>
+                <a href="#" class="btn btn-primary">Explore Articles</a>
+                <a href="#" class="btn btn-outline" style="margin-left: 1rem; color: white; border-color: white;">My Projects</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Coding Setup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Posts -
+    <section class="container">
+        <div class="section-title">
+            <h2>Featured Articles</h2>
+        </div>
+        
+        <div class="posts-grid">
+            <!-- Post 1 -
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="React JS">
+                </div>
+                <div class="post-content">
+                    <span class="post-tag">Web design</span>
+                    <h3 class="post-title"> creat a institute website which help students do expert in different skills</h3>
+                    <p class="post-excerpt"> inthis website add notes courses videos to help in skills like web design , english language or more</p>
+                    <div class="post-meta">
+                        <span>June 3 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 2 -
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1174&q=80" alt="JavaScript">
+                </div>
+                <div class="post-content">
+                    <span class="post-tag">Web design</span>
+                    <h3 class="post-title">creata a  website for online  clothing store</h3>
+                    <p class="post-excerpt">Explore the latest JavaScript features and how they can make your code cleaner and more efficient.</p>
+                    <div class="post-meta">
+                        <span>Augest 25 2025</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Post 3 -
+            <div class="post-card">
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80" alt="Web Design">
+                </div>
+                <div class="post-content">
+                    <span class="post-tag">Web Design</span>
+                    <h3 class="post-title">Creating Responsive personal portfolio</h3>
+                    <p class="post-excerpt">A  portfoliowhich shows me what i have done and what i am doing </p>
+                    <div class="post-meta">
+                        <span>september 13 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+                <!-- About Section -
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Developer">
+                </div>
+                <div class="about-text">
+                    <h2>Hi, I'm MUHAMMAD AHMED</h2>
+                    <p>I'm a mern stack web developer with over 1 years of experience building modern websites. </p>
+                    <p>This blog is my platform to share knowledge, document my learning journey, and help other developers overcome challenges I've faced throughout my career.</p>
+                    
+                    <div class="skills">
+                        <span class="skill">web developer</span>
+                        <span class="skill">Mern stack developer</span>
+                        <span class="skill">frontend developer</span>
+                        <span class="skill">HTML</span>
+                        <span class="skill">CSS</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">Frame work</span>
+                        <span class="skill">libraries</span>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary" style="margin-top: 2rem;">More About Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!- Newsletter -->
+                <section class="newsletter">
+                    <div class="container">
+                        <h2>Subscribe to My Newsletter</h2>
+                        <p>Get the latest articles, coding tips, and exclusive resources delivered directly to your
+                            inbox every week.</p>
+
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email address" required>
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <!-- <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DevBlog</h3>
+                    <p>A blog dedicated to web development, programming tips, and career advice for developers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-dev"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Articles</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">About Me</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">JavaScript</a></li>
+                        <li><a href="#">React</a></li>
+                        <li><a href="#">Node.js</a></li>
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Career Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p>Have a question or want to work together?</p>
+                    <p>Email: alex@devblog.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DevBlog. All rights reserved.</p>
+            </div>
+        </div>
+    </footer> -->
+
+                <!-- Footer -->
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-column">
+                                <h3>Ahmed's Blog</h3>
+                                <p>A blog dedicated to web development, programming tips, and career advice for
+                                    developers.</p>
+                                <div class="social-links">
+                                    <a href="https://x.com/Ahmad_memon_?t=3wv8ZEjN0I11FVXp5WWdEA&s=08"><i class="fab fa-twitter"></i></a>
+                                    <a href="https://github.com/Ahmedfrontendeveloper"><i class="fab fa-github"></i></a>
+                                    <a href="https://www.linkedin.com/in/ahmad-memon-023a65377?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                                                            <!-- <a href="https://x.com/Ahmad_memon_?t=3wv8ZEjN0I11FVXp5WWdEA&s=08"><i class="bi bi-twitter-x"></i></a> -->
+ <a href="https://www.instagram.com/ahmed___memon___a?igsh=eDE2MHNtNDZndDcw"><i class="bi bi-instagram"></i><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg></a>
+                                </div>
+                            </div>
+
+                            <div class="footer-column">
+                                <h3>Quick Links</h3>
+                                <ul class="footer-links">
+                                    <li><a href="/index.html">Home</a></li>
+                                    <li><a href="/articals.html">Articles</a></li>
+                                    <li><a href="/projects.html">Projects</a></li>
+                                    <li><a href="/about.html">About Me</a></li>
+                                    <li><a href="/contact.html">Contact</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="footer-column">
+                                <h3>Categories</h3>
+                                <ul class="footer-links">
+                                    <li><a href="https://w.wiki/FL4z">frontend developer</a></li>
+                                    <li><a href="https://w.wiki/Pnc">HTML</a></li>
+                                    <li><a href="https://w.wiki/Pnd">CSS</a></li>
+                                    <li><a href="https://w.wiki/FL4w">Web Design</a></li>
+                                    <li><a href="https://youtu.be/O3m14PVOq_g?si=ysqS3BjsPbAsRzfb">Career Tips</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="footer-column">
+                                <h3>Contact</h3>
+                                <p>Have a question or want to work together?</p>
+                                <p>Email: ahmehere729@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="copyright">
+                            <p>&copy; 2025 Ahmed's Blog. All rigth reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+                <!-- Dark Mode Toggle -->
+                <!-- <div class="dark-mode-toggle">
+        <i class="fas fa-moon"></i>
+    </div> -->
+
+                <script>
+                    // Mobile Menu Toggle
+                    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                    const navMenu = document.querySelector('.nav-menu');
+
+                    mobileMenuBtn.addEventListener('click', () => {
+                        navMenu.classList.toggle('active');
+                        mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+                        mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+                    });
+
+                    // Smooth scrolling for anchor links
+                    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                        anchor.addEventListener('click', function (e) {
+                            e.preventDefault();
+
+                            const targetId = this.getAttribute('href');
+                            if (targetId === '#') return;
+
+                            const targetElement = document.querySelector(targetId);
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+
+                                // Close mobile menu if open
+                                if (navMenu.classList.contains('active')) {
+                                    navMenu.classList.remove('active');
+                                    mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                                    mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                                }
+                            }
+                        });
+                    });
+
+                    // Dark Mode Toggle
+                    // const darkModeToggle = document.querySelector('.dark-mode-toggle');
+                    // const body = document.body;
+
+                    // Check for saved dark mode preference
+                    // if (localStorage.getItem('dark-mode') === 'enabled') {
+                    //     body.classList.add('dark-mode');
+                    //     darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    // }
+
+                    // darkModeToggle.addEventListener('click', () => {
+                    //     body.classList.toggle('dark-mode');
+
+                    //     if (body.classList.contains('dark-mode')) {
+                    //         localStorage.setItem('dark-mode', 'enabled');
+                    //         darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    //     } else {
+                    //         localStorage.setItem('dark-mode', 'disabled');
+                    //         darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    //     }
+                    // });
+
+                    // Newsletter form handling
+                    const newsletterForm = document.querySelector('.newsletter-form');
+                    newsletterForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const email = newsletterForm.querySelector('input').value;
+                        alert(`Thank you for subscribing with: ${email}`);
+                        newsletterForm.reset();
+                    });
+                </script>
+</body>
+
+</html>
